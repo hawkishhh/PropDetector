@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propaganda Filter</title>
+  <meta name="description" content="Paste any text to flag propaganda techniques, see which emotions it targets, and get a neutralized rewrite. Runs entirely in your browser.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="kicker">Media literacy tool</p>
+      <h1>Propaganda Filter</h1>
+      <p class="lede">Paste a speech, post, article or ad. The filter flags manipulation techniques, shows what the text is trying to make you feel, and strips the loaded wording into a neutral rewrite.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card input-card" aria-labelledby="input-label">
+      <label id="input-label" for="input" class="label">Text to analyze</label>
+      <textarea id="input" rows="9" spellcheck="false" placeholder="Paste text here…"></textarea>
+      <div class="controls">
+        <button id="analyze" class="btn primary" type="button">Analyze</button>
+        <label class="select-wrap">
+          <span class="visually-hidden">Load an example</span>
+          <select id="sample">
+            <option value="">Try an example…</option>
+            <option value="rally">Rally speech</option>
+            <option value="ad">Advertisement</option>
+            <option value="news">Neutral news report</option>
+          </select>
+        </label>
+        <button id="clear" class="btn ghost" type="button">Clear</button>
+        <span class="meta" id="wordcount">0 words</span>
+        <span class="meta hint">Ctrl / ⌘ + Enter</span>
+      </div>
+    </section>
+
+    <section id="results" hidden aria-live="polite">
+      <div class="grid-top">
+        <article class="card score-card">
+          <h2 class="label">Manipulation score</h2>
+          <div class="gauge">
+            <svg viewBox="0 0 120 70" aria-hidden="true">
+              <path class="gauge-track" d="M10 62 A50 50 0 0 1 110 62"/>
+              <path id="gauge-fill" class="gauge-fill" d="M10 62 A50 50 0 0 1 110 62"/>
+            </svg>
+            <div class="gauge-num"><span id="score">0</span><small>/100</small></div>
+          </div>
+          <p id="verdict" class="verdict"></p>
+          <p id="verdict-desc" class="muted"></p>
+          <dl class="stats">
+            <div><dt>Words</dt><dd id="stat-words">0</dd></div>
+            <div><dt>Flags</dt><dd id="stat-flags">0</dd></div>
+            <div><dt>Techniques</dt><dd id="stat-techs">0</dd></div>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h2 class="label">What it's trying to make you feel</h2>
+          <p id="emo-summary" class="emo-summary"></p>
+          <ul id="emo-bars" class="bars"></ul>
+        </article>
+      </div>
+
+      <article class="card">
+        <h2 class="label">Techniques detected</h2>
+        <ul id="tech-list" class="tech-list"></ul>
+        <p id="tech-empty" class="muted" hidden>No propaganda techniques detected.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="label">Flagged text</h2>
+          <span class="muted small">Hover, tap or tab to a highlight for details</span>
+        </div>
+        <div id="highlighted" class="textview"></div>
+        <div id="detail" class="detail" hidden></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="label">Neutralized rewrite</h2>
+          <div class="head-actions">
+            <label class="toggle"><input type="checkbox" id="show-changes" checked> Mark changes</label>
+            <button id="copy" class="btn small" type="button">Copy</button>
+          </div>
+        </div>
+        <div id="rewrite" class="textview rewrite"></div>
+        <p class="muted small">The rewrite only tones down wording. It does not check whether any claim is true, and structural tricks (like a false either/or) stay in place because they can't be fixed by swapping words.</p>
+      </article>
+    </section>
+
+    <details class="card about">
+      <summary>How this works, and its limits</summary>
+      <p>Everything runs in your browser. Nothing you paste is sent anywhere.</p>
+      <p>The filter matches the text against a hand-built lexicon of roughly 600 phrases and patterns, grouped into 20 techniques drawn from classic propaganda analysis (loaded language, name-calling, fear appeals, bandwagon, false dilemmas and so on). It also detects ALL-CAPS shouting, stacked punctuation, scare quotes and repeated slogans. Each pattern carries a weight and the emotions it targets; the score reflects how densely and how many different techniques appear.</p>
+      <p>Limits worth knowing: it reads wording, not meaning. It can't detect sarcasm, quotation of someone else's propaganda, or lies told in calm language. A charged word can also be the accurate one ("dictator" for an actual dictator). Treat flags as prompts to read more carefully, not as verdicts.</p>
+      <p>To tune what it catches, edit <code>rules.js</code>.</p>
+    </details>
+  </main>
+
+  <footer class="wrap footer">Runs entirely in your browser · No data leaves this page</footer>
+
+  <script src="rules.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
